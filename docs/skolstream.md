@@ -28,3 +28,11 @@ OAuth-приложение «SK Survey» в админке SkolStream (Django OA
 
 В проде backend и worker ходят на публичный адрес SkolStream (`extra_hosts`, `SKOLSTREAM__PUBLIC_IP`):
 внутренний DNS гимназии отдаёт адрес ingress, недоступный из DMZ.
+
+## TLS
+
+Пакет `sk-common` добавляет корневой сертификат Минцифры только для своих HTTPS-запросов к `skolstream.sk.ru`.
+Backend использует его для входа, worker - для синхронизации справочника.
+
+Пользователи открывают `skolstream.sk.ru` напрямую на шаге OAuth. Их браузерам тоже нужно доверие к этому УЦ.
+Инструкции по установке опубликованы [на Госуслугах](https://www.gosuslugi.ru/crt).
