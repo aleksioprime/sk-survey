@@ -12,7 +12,7 @@ const activeClass = 'border-brand-600! text-brand-700!'
     <h1 class="text-2xl font-bold">Справочники</h1>
     <nav aria-label="Справочники" class="mt-5 flex flex-wrap gap-1 border-b border-line">
       <RouterLink v-if="auth.canCreateSurveys" :to="{ name: 'scales' }" :class="linkClass" :exact-active-class="activeClass">Шкалы</RouterLink>
-      <RouterLink v-if="auth.isAdmin" :to="{ name: 'admin-people' }" :class="linkClass" :exact-active-class="activeClass">Люди</RouterLink>
+      <RouterLink v-if="auth.isAdmin" :to="{ name: 'admin-people' }" :class="linkClass" :exact-active-class="activeClass">Пользователи</RouterLink>
     </nav>
     <div class="mt-6 min-w-0"><RouterView /></div>
   </div>
