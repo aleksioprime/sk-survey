@@ -25,7 +25,7 @@ async function downloadFile() {
 
 <template>
   <div>
-    <UiButton :variant="variant" :size="size" :loading="loading" @click="downloadFile">
+    <UiButton icon="download" :variant="variant" :size="size" :loading="loading" @click="downloadFile">
       <slot />
     </UiButton>
     <p v-if="error" role="alert" class="mt-1 text-sm text-red-700">{{ error }}</p>

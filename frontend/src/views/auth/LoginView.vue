@@ -7,7 +7,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { fetchProviders, loginWithPassword, skolstreamLoginUrl } from '@/api/auth'
-import { BrandMark, errorMessage, SchoolFooter, UiButton, UiCard, UiInput } from 'sk-ui'
+import { BrandMark, errorMessage, SchoolFooter, UiButton, UiCard, UiIcon, UiInput } from 'sk-ui'
 import { useAuthStore } from '@/stores/auth'
 
 const route = useRoute()
@@ -66,8 +66,9 @@ async function submitPassword() {
           <template v-if="providers.skolstream">
             <a
               :href="skolstreamLoginUrl(next)"
-              class="mt-5 flex h-11 items-center justify-center rounded-control bg-brand-600 font-medium text-white hover:bg-brand-700"
+              class="mt-5 flex h-11 items-center justify-center gap-2 rounded-control bg-brand-600 font-medium text-white hover:bg-brand-700"
             >
+              <UiIcon name="log-in" />
               Войти через SkolStream
             </a>
             <p class="mt-2 text-center text-xs text-ink-muted">Логин и пароль - те же, что в SkolStream</p>
@@ -77,7 +78,7 @@ async function submitPassword() {
             <p class="text-sm text-ink-muted">Вход администратора по паролю этого сервиса. Пароль от SkolStream здесь не подходит.</p>
             <UiInput v-model="email" label="Электронная почта" type="email" autocomplete="username" />
             <UiInput v-model="password" label="Пароль" type="password" autocomplete="current-password" />
-            <UiButton type="submit" variant="primary" :loading="sending">Войти</UiButton>
+            <UiButton type="submit" variant="primary" icon="log-in" :loading="sending">Войти</UiButton>
           </form>
         </UiCard>
 
