@@ -82,13 +82,13 @@ function reset() {
             </UiSelect>
           </div>
           <div v-else-if="availableQuestions.length">
-            <UiButton size="sm" @click="adding = true">Добавить фильтр</UiButton>
+            <UiButton size="sm" icon="plus" @click="adding = true">Добавить фильтр</UiButton>
           </div>
         </div>
       </div>
       <div class="flex flex-wrap gap-2">
-        <UiButton type="submit" size="sm" variant="primary" :disabled="!publications.length || Object.values(filters).some((ids) => !ids.length)">Применить</UiButton>
-        <UiButton size="sm" variant="ghost" @click="reset">Сбросить</UiButton>
+        <UiButton type="submit" size="sm" variant="primary" icon="filter" :disabled="!publications.length || Object.values(filters).some((ids) => !ids.length)">Применить</UiButton>
+        <UiButton size="sm" variant="ghost" icon="x" @click="reset">Сбросить</UiButton>
       </div>
     </form>
   </details>
