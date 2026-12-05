@@ -1,4 +1,5 @@
 /** Название сервиса, гимназия и хаб приложений - для шапки, футера и заголовков вкладок. */
 import { createBrand } from 'sk-ui'
 
-export const { SERVICE_NAME, SCHOOL, HUB, pageTitle } = createBrand('Опросы')
+export const brand = createBrand('Опросы', { logo: '/app-logo.png' })
+export const { SERVICE_NAME, SCHOOL, HUB, pageTitle } = brand
